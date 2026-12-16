@@ -13,8 +13,13 @@
 |---|---|---|
 | **홈** | <img src="docs/preview/home-before.jpg" width="280" alt="홈 기존 화면"> | <img src="docs/preview/home-after.jpg" width="280" alt="홈 모바일 보기"> |
 | **마이페이지** | <img src="docs/preview/mypage-before.jpg" width="280" alt="마이페이지 기존 화면"> | <img src="docs/preview/mypage-after.jpg" width="280" alt="마이페이지 모바일 보기"> |
+| **강의실** | <img src="docs/preview/classroom-before.jpg" width="280" alt="강의실 기존 화면"> | <img src="docs/preview/classroom-after.jpg" width="280" alt="강의실 모바일 보기"> |
 
-<sub>개인정보(이름, 문의 제목)는 가렸고, 모바일 보기의 회원 이름은 예시입니다.</sub>
+**지식관리** (내용 보기 · 목차 · 수정 화면)
+
+<img src="docs/preview/knowledge-after.jpg" width="250" alt="지식관리 내용 보기"> <img src="docs/preview/knowledge-toc.jpg" width="250" alt="지식관리 목차"> <img src="docs/preview/knowledge-edit.jpg" width="250" alt="지식관리 수정 화면">
+
+<sub>개인정보(이름, 문의 제목)는 가렸고, 모바일 보기의 회원 이름과 작성 내용은 예시입니다. 휴대폰에서 기존 화면은 PC 화면이 그대로 축소되어 보입니다.</sub>
 
 ## 무엇이 바뀌나
 
