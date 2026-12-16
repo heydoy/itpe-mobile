@@ -517,7 +517,7 @@ function itpeMain() {
     const sig = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 4).join('.') : '');
     const out = [];
     const walk = (e, d) => {
-      if (d > 14 || out.length > 1800 || e.id === 'itpeM' || e.id === 'itpeDump') return;
+      if (d > 16 || out.length > 1800 || /^(itpeM|itpeDump|itpeBar|gnb|footer_wrap|quick_gnb)$/.test(e.id) || (e.classList && /header_wrap|menu_wrap2|all_category_container|mem_list/.test(e.className))) return;
       const kids = Array.from(e.children).filter(k => !/^(SCRIPT|STYLE|LINK|META|NOSCRIPT|BR|PATH|DEFS|G)$/i.test(k.tagName));
       let extra = '';
       if (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.tagName)) extra = ' [' + ['type', 'name', 'placeholder', 'onclick'].map(a => e.getAttribute(a) ? a + '=' + e.getAttribute(a).slice(0, 40) : '').filter(Boolean).join(' ') + ']';
@@ -663,6 +663,7 @@ function itpeMain() {
     if (window.top !== window) $$('a[href^="tel:"]').forEach(a => a.target = '_top');
     $$('.layer_box.pop').forEach(p => p.style.display = 'none');
     try { dumpTool(); } catch (e) {}
+    addEventListener('hashchange', () => { if (!$('#itpeDump')) try { dumpTool(); } catch (e) {} });
     try { fitHero(); } catch (e) {}
   }
 
