@@ -5,6 +5,17 @@
 
 > (주)아이티피이와 관계없는 개인 프로젝트입니다. 화면에 보이는 내용은 모두 itpe.co.kr에서 읽어 옵니다.
 
+## 미리보기
+
+휴대폰(아이폰 폭 390)에서 본 화면입니다. 왼쪽이 원래 사이트, 오른쪽이 이 스크립트를 켰을 때입니다.
+
+| | 기존 화면 | 모바일 보기 |
+|---|---|---|
+| **홈** | <img src="docs/preview/home-before.jpg" width="280" alt="홈 기존 화면"> | <img src="docs/preview/home-after.jpg" width="280" alt="홈 모바일 보기"> |
+| **마이페이지** | <img src="docs/preview/mypage-before.jpg" width="280" alt="마이페이지 기존 화면"> | <img src="docs/preview/mypage-after.jpg" width="280" alt="마이페이지 모바일 보기"> |
+
+<sub>개인정보(이름, 문의 제목)는 가렸고, 모바일 보기의 회원 이름은 예시입니다.</sub>
+
 ## 무엇이 바뀌나
 
 - **홈**: 팝업 대신 공지 한 줄, 모바일 배너 슬라이드, 카테고리 바로가기, 인기·추천·신규 강의 카드, 공지/합격후기/FAQ 목록

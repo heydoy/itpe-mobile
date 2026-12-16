@@ -44,8 +44,9 @@ function itpeMain() {
   html.itpeM.itpeM-fit #left_wrap .lnb_tlt{font-size:12px!important;font-weight:700;color:var(--ink3)!important;border:0!important;padding:0!important;margin:0 0 6px!important;height:auto!important;line-height:1.4!important;background:none!important}
   html.itpeM.itpeM-fit #left_wrap > ul{display:flex!important;gap:6px;overflow-x:auto;padding:0 0 4px!important;margin:0!important;scrollbar-width:none;height:auto!important;border:0!important}
   html.itpeM.itpeM-fit #left_wrap > ul::-webkit-scrollbar{display:none}
-  html.itpeM.itpeM-fit #left_wrap > ul > li{flex:none;border:0!important;margin:0!important;padding:0!important;width:auto!important;height:auto!important;background:none!important}
-  html.itpeM.itpeM-fit #left_wrap > ul > li > a{display:inline-flex!important;align-items:center;height:34px!important;line-height:1!important;padding:0 13px!important;border-radius:999px;background:#fff!important;border:1px solid var(--line)!important;font-size:13px!important;font-weight:600;color:var(--ink2)!important;white-space:nowrap}
+  html.itpeM.itpeM-fit #left_wrap > ul > li::before,html.itpeM.itpeM-fit #left_wrap > ul > li::after{display:none!important}
+  html.itpeM.itpeM-fit #left_wrap > ul > li{list-style:none!important;flex:none;border:0!important;margin:0!important;padding:0!important;width:auto!important;height:auto!important;background:none!important}
+  html.itpeM.itpeM-fit #left_wrap > ul > li > a{display:inline-flex!important;align-items:center;height:34px!important;line-height:1!important;padding:0 13px!important;border-radius:999px;background:#fff!important;border:1px solid var(--line)!important;font-size:13px!important;font-weight:600;color:var(--ink2)!important;white-space:nowrap;text-decoration:none!important}
   html.itpeM.itpeM-fit #left_wrap > ul > li.active > a,html.itpeM.itpeM-fit #left_wrap > ul > li > a.active,html.itpeM.itpeM-fit #left_wrap > ul > li > a.m-on{background:var(--g800)!important;border-color:var(--g800)!important;color:#fff!important}
   html.itpeM.itpeM-fit #left_wrap > ul > li > a i,html.itpeM.itpeM-fit #left_wrap > ul > li > a::after{display:none!important}
   html.itpeM.itpeM-fit #main_wrap{order:1;margin-top:0!important;padding-top:0!important;min-height:0!important}
@@ -101,7 +102,8 @@ function itpeMain() {
   .m-ticker span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink2)}
   .m-hero{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 16px 0;scrollbar-width:none}
   .m-hero::-webkit-scrollbar{display:none}
-  .m-hero a{flex:none;width:calc(100% - 20px);scroll-snap-align:center;border-radius:18px;overflow:hidden;background:#dfe6d9 center/cover no-repeat;aspect-ratio:16/9}
+  .m-hero a:only-child{width:100%}
+  .m-hero a{flex:none;width:calc(100% - 20px);scroll-snap-align:center;border-radius:14px;overflow:hidden;background:#dfe6d9 center/100% 100% no-repeat;aspect-ratio:var(--r,1920/560)}
   .m-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;padding:20px 16px 4px}
   .m-cat{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink2);text-align:center;line-height:1.25;word-break:keep-all}
   .m-cat i{width:52px;height:52px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:800;color:var(--g800)}
@@ -506,6 +508,40 @@ function itpeMain() {
     `;
   }
 
+
+  // ---------- 화면 구조 복사 (개발용) ----------
+  // 주소 끝에 #itpedump 를 붙이면 이 페이지의 HTML 뼈대(태그, id, class, 짧은 글자)를 복사할 수 있습니다.
+  // 입력창에 적힌 값은 넣지 않습니다.
+  function dumpTool() {
+    if (!/itpedump/.test(location.hash)) return;
+    const sig = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 4).join('.') : '');
+    const out = [];
+    const walk = (e, d) => {
+      if (d > 14 || out.length > 1800 || e.id === 'itpeM' || e.id === 'itpeDump') return;
+      const kids = Array.from(e.children).filter(k => !/^(SCRIPT|STYLE|LINK|META|NOSCRIPT|BR|PATH|DEFS|G)$/i.test(k.tagName));
+      let extra = '';
+      if (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.tagName)) extra = ' [' + ['type', 'name', 'placeholder', 'onclick'].map(a => e.getAttribute(a) ? a + '=' + e.getAttribute(a).slice(0, 40) : '').filter(Boolean).join(' ') + ']';
+      if (e.tagName === 'A') extra = ' →' + (e.getAttribute('href') || '').slice(0, 60) + (e.getAttribute('onclick') ? ' onclick=' + e.getAttribute('onclick').slice(0, 40) : '');
+      if (e.tagName === 'IFRAME') extra = ' src=' + (e.getAttribute('src') || '').slice(0, 80);
+      const own = Array.from(e.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(' ').replace(/\s+/g, ' ').slice(0, 24);
+      out.push('  '.repeat(d) + sig(e) + (kids.length ? ' [' + kids.length + ']' : '') + extra + (own && !/^(TEXTAREA)$/.test(e.tagName) ? ' "' + own + '"' : ''));
+      const seen = {};
+      kids.forEach(k => { const s = sig(k); seen[s] = (seen[s] || 0) + 1; if (seen[s] <= 2) walk(k, d + 1); else if (seen[s] === 3) out.push('  '.repeat(d + 1) + '… ' + s + ' 반복'); });
+    };
+    const text = location.pathname + location.search.replace(/(mKey|pswd)=[^&]*/g, '$1=…') + '\n' + (() => { walk(document.body, 0); return out.join('\n'); })();
+    const box = document.createElement('div'); box.id = 'itpeDump';
+    box.style.cssText = 'position:fixed;inset:auto 8px 80px 8px;z-index:2147483646;background:#fff;border:2px solid #37512F;border-radius:14px;padding:10px;font:13px sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3)';
+    box.innerHTML = '<b>화면 구조 복사</b> <span style="color:#888">(' + out.length + '줄)</span><textarea readonly style="display:block;width:100%;height:120px;margin:8px 0;font:11px monospace"></textarea><button type="button" style="height:40px;padding:0 16px;border-radius:10px;border:0;background:#37512F;color:#fff;font-weight:700">복사하기</button> <button type="button" data-x style="height:40px;padding:0 12px;border:0;background:none">닫기</button>';
+    box.querySelector('textarea').value = text;
+    box.querySelector('button').onclick = () => {
+      const ta = box.querySelector('textarea');
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(() => { ta.select(); document.execCommand('copy'); })
+        .finally(() => { box.querySelector('button').textContent = '복사됨'; });
+    };
+    box.querySelector('[data-x]').onclick = () => box.remove();
+    document.body.appendChild(box);
+  }
+
   // ---------- 페이지별 처리 ----------
   const routes = [
     { test: () => /^\/($|Main\.do|index)/i.test(P), full: true, active: 'home', render: home },
@@ -585,6 +621,22 @@ function itpeMain() {
     });
   }
 
+
+  // 사이트 CSS가 우리 화면을 덮어쓰지 않도록 .m-* 규칙을 모두 #itpeM 안으로 한정 (우선순위를 높임)
+  function scopeCSS(css) {
+    return css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[{}])(\s*)([^{}@]+?)\{/g, (m, a, b, sel) =>
+      a + b + sel.split(',').map(x => { x = x.trim(); return /^\.m-|^\.itpe(?!M-)/.test(x) ? ':is(#itpeM,#itpeBar) ' + x : x; }).join(',') + '{');
+  }
+  // 사이트의 a / nav / ul 기본 스타일을 무력화 (우리 클래스 규칙이 이것보다 우선함)
+  const BASE = `
+  #itpeM a,#itpeBar a{position:static;width:auto;height:auto;min-height:0;margin:0;padding:0;border:0;background-color:transparent;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit;text-decoration:none;text-indent:0;overflow:visible;float:none;box-shadow:none;letter-spacing:inherit}
+  #itpeM a::before,#itpeM a::after,#itpeM nav::before,#itpeM nav::after,#itpeM li::before,#itpeM li::after{content:none}
+  #itpeM nav,#itpeM ul,#itpeM ol,#itpeM li{position:static;inset:auto;overflow:visible;margin:0;padding:0;list-style:none;width:auto;height:auto;float:none;border:0;background:none}
+  #itpeM span,#itpeM small,#itpeM b,#itpeM strong,#itpeM em,#itpeM i,#itpeBar span{display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;position:static;font-size:inherit;line-height:inherit;color:inherit;overflow:visible}
+  #itpeBar{display:contents}
+  #itpeBar button{-webkit-appearance:none;appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;height:auto;width:auto;border-radius:0;box-shadow:none}
+  `;
+
   function mount() {
     if (!document.body || $('#itpeM')) return;
     const S = readSite();
@@ -604,11 +656,25 @@ function itpeMain() {
       // 원래 내용은 그대로 두고 상단바 / 하단탭 / 서랍만 덧붙임
       document.body.insertBefore(root, document.body.firstChild);
       const bar = root.querySelector('.m-appbar');
-      document.body.insertBefore(bar, root);
+      const bw = document.createElement('div'); bw.id = 'itpeBar'; bw.appendChild(bar);
+      document.body.insertBefore(bw, root);
     }
     bind(document.body);
     if (window.top !== window) $$('a[href^="tel:"]').forEach(a => a.target = '_top');
     $$('.layer_box.pop').forEach(p => p.style.display = 'none');
+    try { dumpTool(); } catch (e) {}
+    try { fitHero(); } catch (e) {}
+  }
+
+  // 홈 배너: 원래 이미지 비율 그대로 (글자가 잘리지 않게 이미지를 통째로 보여 줌)
+  function fitHero() {
+    $$('#itpeM .m-hero a').forEach(a => {
+      const m = /url\(['"]?(.*?)['"]?\)/.exec(a.style.backgroundImage || '');
+      if (!m) return;
+      const im = new Image();
+      im.onload = () => { if (im.naturalWidth && im.naturalHeight) a.style.setProperty('--r', im.naturalWidth + '/' + im.naturalHeight); };
+      im.src = m[1];
+    });
   }
 
   // ---------- 시작 ----------
@@ -632,7 +698,7 @@ function itpeMain() {
     let vp = document.querySelector('meta[name=viewport]');
     if (!vp) { vp = document.createElement('meta'); vp.name = 'viewport'; head.appendChild(vp); }
     vp.content = 'width=device-width, initial-scale=1, viewport-fit=cover';
-    const st = document.createElement('style'); st.id = 'itpeM-css'; st.textContent = CSS; head.appendChild(st);
+    const st = document.createElement('style'); st.id = 'itpeM-css'; st.textContent = scopeCSS(CSS) + BASE; head.appendChild(st);
     document.documentElement.classList.add('itpeM');
   };
   if (isPlayer) {
