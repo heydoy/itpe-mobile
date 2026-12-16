@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ITPE 모바일 화면 (비공식)
 // @namespace    itpe-mobile
-// @version      0.4.0
+// @version      0.5.0
 // @description  itpe.co.kr 화면을 모바일에 맞게 다시 그려주는 비공식 유저스크립트입니다. 사이트의 원래 링크와 기능은 그대로 사용합니다.
 // @match        https://itpe.co.kr/*
 // @match        https://www.itpe.co.kr/*
