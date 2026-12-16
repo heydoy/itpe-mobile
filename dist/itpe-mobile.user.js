@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ITPE 모바일 화면 (비공식)
 // @namespace    itpe-mobile
-// @version      0.1.0
+// @version      0.2.0
 // @description  itpe.co.kr 화면을 모바일에 맞게 다시 그려주는 비공식 유저스크립트입니다. 사이트의 원래 링크와 기능은 그대로 사용합니다.
 // @match        https://itpe.co.kr/*
 // @match        https://www.itpe.co.kr/*
@@ -62,7 +62,7 @@ function itpeMain() {
   html.itpeM.itpeM-fit #left_wrap > ul::-webkit-scrollbar{display:none}
   html.itpeM.itpeM-fit #left_wrap > ul > li{flex:none;border:0!important;margin:0!important;padding:0!important;width:auto!important;height:auto!important;background:none!important}
   html.itpeM.itpeM-fit #left_wrap > ul > li > a{display:inline-flex!important;align-items:center;height:34px!important;line-height:1!important;padding:0 13px!important;border-radius:999px;background:#fff!important;border:1px solid var(--line)!important;font-size:13px!important;font-weight:600;color:var(--ink2)!important;white-space:nowrap}
-  html.itpeM.itpeM-fit #left_wrap > ul > li.active > a,html.itpeM.itpeM-fit #left_wrap > ul > li > a.active,html.itpeM.itpeM-fit #left_wrap > ul > li > a.on{background:var(--g800)!important;border-color:var(--g800)!important;color:#fff!important}
+  html.itpeM.itpeM-fit #left_wrap > ul > li.active > a,html.itpeM.itpeM-fit #left_wrap > ul > li > a.active,html.itpeM.itpeM-fit #left_wrap > ul > li > a.m-on{background:var(--g800)!important;border-color:var(--g800)!important;color:#fff!important}
   html.itpeM.itpeM-fit #left_wrap > ul > li > a i,html.itpeM.itpeM-fit #left_wrap > ul > li > a::after{display:none!important}
   html.itpeM.itpeM-fit #main_wrap{order:1;margin-top:0!important;padding-top:0!important;min-height:0!important}
   html.itpeM.itpeM-fit .itpeM-cards td.m-title a::after,html.itpeM.itpeM-fit .itpeM-cards td.m-title a::before{position:static!important;display:inline-block!important;margin:0 0 0 4px!important;vertical-align:middle!important;transform:none!important}
@@ -86,6 +86,14 @@ function itpeMain() {
   #itpeM a{color:inherit;text-decoration:none}
   #itpeM button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0}
   #itpeM svg{display:block}
+
+  /* 사이트 기본 스타일이 새 화면을 건드리지 않게 초기화 */
+  #itpeM div,#itpeM p,#itpeM h1,#itpeM h2,#itpeM h3,#itpeM h4,#itpeM span,#itpeM b,#itpeM small,#itpeM a,#itpeM button,#itpeM nav,#itpeM img,#itpeM i{float:none;min-width:0;max-width:none;text-indent:0;letter-spacing:inherit;text-transform:none;box-shadow:none}
+  #itpeM p,#itpeM h1,#itpeM h2,#itpeM h3,#itpeM h4{margin:0;padding:0;width:auto;height:auto;color:inherit;font-family:inherit;line-height:1.4;background:none;border:0;white-space:normal}
+  #itpeM button{height:auto;width:auto;line-height:inherit;border-radius:0;box-sizing:border-box}
+  #itpeM [role=button]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #itpeM .m-list a p{color:var(--ink)}
+  #itpeM .m-subnav .m-chip,#itpeM .m-chips .m-chip{flex:none!important;width:auto!important;display:inline-flex!important}
   #itpeM .m-card{background:#fff}
   .m-appbar{position:sticky;top:0;z-index:9990;display:flex;align-items:center;gap:2px;height:56px;padding:0 6px 0 16px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .m-logo{margin-right:auto;display:flex;align-items:center}
@@ -103,7 +111,7 @@ function itpeMain() {
   .m-hs::-webkit-scrollbar{display:none}
   .m-seg{display:flex;margin:12px 16px 0;background:#E6EBE1;border-radius:12px;padding:4px}
   .m-seg a{flex:1;height:36px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--ink3)}
-  .m-seg a.on{background:#fff;color:var(--g800);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .m-seg a.m-on{background:#fff;color:var(--g800);box-shadow:0 1px 3px rgba(0,0,0,.08)}
   .m-ticker{margin:12px 16px 0;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;background:#fff;border-radius:12px;border:1px solid var(--line);font-size:13px}
   .m-ticker b{color:var(--pink);font-size:12px;flex:none}
   .m-ticker span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink2)}
@@ -126,7 +134,7 @@ function itpeMain() {
   .m-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px}
   .m-chips::-webkit-scrollbar{display:none}
   .m-chip{flex:none;height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line)!important;color:var(--ink2);display:inline-flex;align-items:center}
-  .m-chip.on{background:var(--g800)!important;border-color:var(--g800)!important;color:#fff!important}
+  .m-chip.m-on{background:var(--g800)!important;border-color:var(--g800)!important;color:#fff!important}
   .m-cs{margin:22px 16px 0;padding:18px;border-radius:var(--r);background:var(--g800);color:#fff;display:flex;align-items:center;gap:12px}
   .m-cs div{flex:1}.m-cs small{font-size:12px;opacity:.8}.m-cs b{display:block;font-size:20px;margin-top:2px}
   .m-cs a{background:#fff;color:var(--g800)!important;font-weight:700;font-size:13px;padding:10px 14px;border-radius:12px}
@@ -135,7 +143,7 @@ function itpeMain() {
   .m-foot button{margin-top:10px;font-size:12px;color:var(--g600)!important;font-weight:700;text-decoration:underline}
   .m-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:9990;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
   .m-tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--ink3)!important;padding:4px 0}
-  .m-tabbar a.on{color:var(--g800)!important}
+  .m-tabbar a.m-on{color:var(--g800)!important}
   /* 메뉴 서랍 */
   .m-drawer{position:fixed;inset:0;z-index:9999;background:var(--bg);transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .m-drawer.open{transform:none}
@@ -176,7 +184,7 @@ function itpeMain() {
   .m-stats{margin:14px 16px 0;display:grid;grid-template-columns:repeat(3,1fr)}
   .m-stats div{padding:13px 0;text-align:center;border-right:1px solid var(--line)}.m-stats div:last-child{border-right:0}
   .m-stats b{display:block;font-size:20px;color:var(--g800)}.m-stats span{font-size:11.5px;color:var(--ink3)}
-  #itpeM .m-resume{display:block;width:calc(100% - 32px);text-align:left;margin:14px 16px 0;padding:18px;border-radius:20px;background:var(--g900);color:#fff}
+  #itpeM .m-resume{display:block;box-sizing:border-box;width:calc(100% - 32px);text-align:left;margin:14px 16px 0;padding:18px;border-radius:20px;background:var(--g900);color:#fff}
   .m-resume small{font-size:12px;color:#B9D49F;font-weight:700}
   .m-resume h4{font-size:16px;line-height:1.4;margin:6px 0 0}
   .m-resume .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.18);margin-top:14px;overflow:hidden}
@@ -184,16 +192,16 @@ function itpeMain() {
   .m-resume .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:12px}
   .m-play{flex:none;height:38px;padding:0 14px;border-radius:11px;background:#9BD06C;color:var(--g900);font-weight:800;font-size:13px;display:inline-flex;align-items:center}
   .m-tabs{position:sticky;top:56px;z-index:5;display:flex;gap:18px;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--line);margin-top:20px;overflow-x:auto;scrollbar-width:none}
-  #itpeM .m-tabs button{flex:none;height:46px;font-size:15px;font-weight:700;color:var(--ink3);position:relative}
-  #itpeM .m-tabs button.on{color:var(--ink)}
-  .m-tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+  #itpeM .m-tabs button{flex:none;height:46px;white-space:nowrap;font-size:15px;font-weight:700;color:var(--ink3);position:relative}
+  #itpeM .m-tabs button.m-on{color:var(--ink)}
+  .m-tabs button.m-on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
   .m-tabs button span{font-size:12px;margin-left:3px;color:var(--g500)}
-  #itpeM .m-mc{display:block;width:calc(100% - 32px);text-align:left;margin:12px 16px 0;padding:15px 16px}
+  #itpeM .m-mc{display:block;box-sizing:border-box;width:calc(100% - 32px);text-align:left;margin:12px 16px 0;padding:15px 16px}
   .m-mc.wait{background:#FAFBF8!important;border-style:dashed!important}
   .m-mc .top{display:flex;align-items:center;gap:6px}
-  .m-st{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:#EEF0EC;color:var(--ink3)}
-  .m-st.on{background:#FFF0E6;color:#E0681B}
-  .m-mc .dd{margin-left:auto;font-size:12px;font-weight:700;color:var(--ink3)}.m-mc .dd.warn{color:var(--pink)}
+  .m-st{display:inline-block;flex:none;width:auto;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:#EEF0EC;color:var(--ink3)}
+  .m-st.m-on{background:#FFF0E6;color:#E0681B}
+  .m-mc .dd{margin-left:auto;white-space:nowrap;flex:none;font-size:12px;font-weight:700;color:var(--ink3)}.m-mc .dd.warn{color:var(--pink)}
   .m-mc h4{font-size:15px;line-height:1.4;margin:8px 0 0}
   .m-mc .meta,.m-meta{font-size:12px;color:var(--ink3);margin:4px 0 0}
   .m-meta{padding:8px 16px 0}
@@ -212,7 +220,7 @@ function itpeMain() {
   .m-dgrid span{display:block;font-size:11px;color:var(--ink3)}.m-dgrid b{font-size:16px;color:var(--g800)}
   .m-pmode{display:flex;gap:6px;padding:14px 16px 0;overflow-x:auto;scrollbar-width:none}
   #itpeM .m-pmode button{flex:none;height:32px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--ink2)}
-  #itpeM .m-pmode button.on{background:var(--g800);border-color:var(--g800);color:#fff}
+  #itpeM .m-pmode button.m-on{background:var(--g800);border-color:var(--g800);color:#fff}
   .m-phint{padding:8px 16px 0;margin:0;font-size:11.5px;color:var(--ink3)}
   .m-lesson{display:flex;gap:12px;align-items:flex-start;padding:14px;margin-bottom:8px}
   .m-lesson .no{width:28px;height:28px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink2);flex:none}
@@ -292,7 +300,7 @@ function itpeMain() {
         <a class="m-ib" href="/mypage/cartList.do?menuType=on" aria-label="장바구니">${icon.cart}</a>
         <button class="m-ib" data-open="menu" aria-label="전체 메뉴">${icon.menu}</button>
       </div>`;
-    const tab = (k, h, ic, t) => `<a class="${active === k ? 'on' : ''}" href="${esc(h)}" ${h === '#menu' ? 'data-open="menu"' : ''}>${ic}${t}</a>`;
+    const tab = (k, h, ic, t) => `<a class="${active === k ? 'm-on' : ''}" href="${esc(h)}" ${h === '#menu' ? 'data-open="menu"' : ''}>${ic}${t}</a>`;
     const bottom = `<nav class="m-tabbar">
       ${tab('home', '/Main.do?menuType=' + S.mode, icon.home, '홈')}
       ${tab('find', '#menu', icon.search, '강의찾기')}
@@ -324,7 +332,7 @@ function itpeMain() {
         <a href="${esc(S.lms)}">${icon.lms}LMS<br>이러닝</a>
         <a href="tel:0264060080">${icon.phone}전화상담</a>
       </div>
-      <div class="m-seg"><a class="${S.mode === 'on' ? 'on' : ''}" href="/Main.do?menuType=on">온라인 강의</a><a class="${S.mode === 'off' ? 'on' : ''}" href="/Main.do?menuType=off">오프라인 강의</a></div>
+      <div class="m-seg"><a class="${S.mode === 'on' ? 'm-on' : ''}" href="/Main.do?menuType=on">온라인 강의</a><a class="${S.mode === 'off' ? 'm-on' : ''}" href="/Main.do?menuType=off">오프라인 강의</a></div>
       <div class="m-card m-acc">${acc}</div>
       <div class="m-mfoot">
         <a href="${esc(S.notice)}">공지사항</a><a href="${esc(S.faq)}">FAQ</a>
@@ -362,7 +370,7 @@ function itpeMain() {
       <div class="m-price">${c.off ? `<span class="off">${esc(c.off)}</span>` : ''}<span>${esc(c.price)}</span></div></div></a>`).join('')}</div>`;
 
     return `
-      <div class="m-seg"><a class="${S.mode === 'on' ? 'on' : ''}" href="/Main.do?menuType=on">온라인 강의</a><a class="${S.mode === 'off' ? 'on' : ''}" href="/Main.do?menuType=off">오프라인 강의</a></div>
+      <div class="m-seg"><a class="${S.mode === 'on' ? 'm-on' : ''}" href="/Main.do?menuType=on">온라인 강의</a><a class="${S.mode === 'off' ? 'm-on' : ''}" href="/Main.do?menuType=off">오프라인 강의</a></div>
       ${notices[0] ? `<a class="m-ticker" href="${esc(notices[0].h)}"><b>공지</b><span>${esc(notices[0].t.replace(/★/g, '').trim())}</span></a>` : ''}
       ${banners.length ? `<div class="m-hero">${banners.map(b => `<a href="${esc(b.h)}" style="background-image:${b.bg.replace(/"/g, "'")}"></a>`).join('')}</div>` : ''}
       <div class="m-cats">${cats}</div>
@@ -402,14 +410,14 @@ function itpeMain() {
   const sideMenu = () => {
     const links = $$('#left_wrap ul li a');
     if (!links.length) return '';
-    return `<div class="m-subnav">${links.map(a => `<a class="m-chip ${a.closest('li.active') || a.classList.contains('active') || a.classList.contains('on') ? 'on' : ''}" href="${esc(href(a))}">${esc(txt(a))}</a>`).join('')}</div>`;
+    return `<div class="m-subnav">${links.map(a => `<a class="m-chip ${a.closest('li.active') || a.classList.contains('active') || a.classList.contains('on') ? 'm-on' : ''}" href="${esc(href(a))}">${esc(txt(a))}</a>`).join('')}</div>`;
   };
 
   function mypage(S) {
     const courseTables = tablesWith('진도율');
     if (!courseTables.length) return '';
     const tabNames = $$('#main_wrap a, #main_wrap li, #main_wrap button').map(txt).filter(t => /과정$/.test(t) && t.length < 30);
-    const uniqTabs = tabNames.filter((t, i) => tabNames.indexOf(t) === i);
+    const uniqTabs = tabNames.filter((t, i) => tabNames.indexOf(t) === i).map(t => t.replace(/\s*▪\s*/g, ' · '));
     const groups = courseTables.map((t, gi) => {
       const h = headsOf(t);
       const iT = col(h, /제목|과정/), iP = col(h, /학습기간|기간/), iR = col(h, /진도/), iS = col(h, /상태/);
@@ -420,8 +428,15 @@ function itpeMain() {
         const period = txt(td[iP]);
         return { t: txt(td[iT]), period, rate: parseFloat(txt(td[iR])) || 0, rateTxt: txt(td[iR]), st: txt(td[iS]), dday: ddayOf(period), go: proxy(btn) };
       }).filter(Boolean);
-      return { name: uniqTabs[gi] || (gi ? '모의고사 · 기출 · FR' : '이론 과정'), rows };
+      return { name: uniqTabs[gi] || (gi ? '모의고사 · 기출 · FR' : '이론 과정'), rows, hidden: $$('tbody tr', t).map(tr => getComputedStyle(tr).display === 'none') };
     });
+    // 한 표에 두 탭의 줄이 같이 들어 있고 숨김으로 나누는 경우: 숨겨진 줄을 두 번째 탭으로
+    if (groups.length && groups[0].hidden.some(Boolean) && groups[0].hidden.some(h => !h) && (!groups[1] || !groups[1].rows.length)) {
+      const g0 = groups[0]; const vis = [], hid = [];
+      $$('tbody tr', courseTables[0]).forEach((tr, i) => { const r = g0.rows[i]; if (r) (getComputedStyle(tr).display === 'none' ? hid : vis).push(r); });
+      g0.rows = vis;
+      if (groups[1]) groups[1].rows = hid; else groups.push({ name: uniqTabs[1] ? uniqTabs[1] : '모의고사 · 기출 · FR', rows: hid });
+    }
     const all = groups.reduce((a, g) => a.concat(g.rows), []);
     const ing = all.filter(r => /학습중/.test(r.st));
     const wait = all.filter(r => /대기/.test(r.st));
@@ -441,19 +456,19 @@ function itpeMain() {
       if (t) cbtRows = $$('tbody tr', t).filter(tr => $$('td', tr).length > 2).map(tr => ({ t: txt($$('td', tr)[1] || tr), go: proxy($('button, a', tr)) }));
     }
 
-    const card = r => `<button type="button" class="m-card m-mc ${/대기/.test(r.st) ? 'wait' : ''}" data-proxy="${r.go}">
-      <div class="top"><span class="m-st ${/학습중/.test(r.st) ? 'on' : ''}">${esc(r.st || '수강')}</span>${r.dday != null ? `<span class="dd ${r.dday <= 7 ? 'warn' : ''}">${r.dday >= 0 ? 'D-' + r.dday : '종료'}</span>` : ''}</div>
+    const card = r => `<div role="button" tabindex="0" class="m-card m-mc ${/대기/.test(r.st) ? 'wait' : ''}" data-proxy="${r.go}">
+      <div class="top"><span class="m-st ${/학습중/.test(r.st) ? 'm-on' : ''}">${esc(r.st || '수강')}</span>${r.dday != null ? `<span class="dd ${r.dday <= 7 ? 'warn' : ''}">${r.dday >= 0 ? 'D-' + r.dday : '종료'}</span>` : ''}</div>
       <h4>${esc(r.t)}</h4><p class="meta">${esc(r.period)}</p>
       ${/대기/.test(r.st) ? '' : `<div class="m-pbar"><i style="width:${Math.min(100, r.rate)}%"></i></div><div class="pi"><span>${r.rate ? '진도율' : '아직 시작 전이에요'}</span><b>${esc(r.rateTxt)}</b></div>`}
-    </button>`;
-    const tabs = groups.length > 1 ? `<div class="m-tabs">${groups.map((g, i) => `<button type="button" class="${i ? '' : 'on'}" data-tab="${i}">${esc(g.name)}<span>${g.rows.length}</span></button>`).join('')}</div>` : '<div class="m-tabs"><button class="on" type="button">수강중인 과정</button></div>';
+    </div>`;
+    const tabs = groups.length > 1 ? `<div class="m-tabs">${groups.map((g, i) => `<button type="button" class="${i ? '' : 'm-on'}" data-tab="${i}">${esc(g.name)}<span>${g.rows.length}</span></button>`).join('')}</div>` : '<div class="m-tabs"><button class="m-on" type="button">수강중인 과정</button></div>';
 
     return `${sideMenu()}
       <div class="m-me"><div class="av">${esc((S.name || '나')[0])}</div><div><b>${esc(S.name || '내 강의실')}</b><p>수강중인 과정 ${all.length}개</p></div></div>
       <div class="m-card m-stats"><div><b>${ing.length}</b><span>학습중</span></div><div><b>${wait.length}</b><span>학습대기</span></div><div><b>${qna.length}</b><span>내 문의</span></div></div>
-      ${resume ? `<button type="button" class="m-resume" data-proxy="${resume.go}"><small>이어서 학습하기</small><h4>${esc(resume.t)}</h4>
+      ${resume ? `<div role="button" tabindex="0" class="m-resume" data-proxy="${resume.go}"><small>이어서 학습하기</small><h4>${esc(resume.t)}</h4>
         <div class="bar"><i style="width:${Math.min(100, resume.rate)}%"></i></div>
-        <div class="row"><span>진도율 ${esc(resume.rateTxt)}${resume.dday != null ? ' · 종료까지 ' + resume.dday + '일' : ''}</span><span class="m-play">▶ 강의실 입장</span></div></button>` : ''}
+        <div class="row"><span>진도율 ${esc(resume.rateTxt)}${resume.dday != null ? ' · 종료까지 ' + resume.dday + '일' : ''}</span><span class="m-play">▶ 강의실 입장</span></div></div>` : ''}
       ${tabs}
       ${groups.map((g, i) => `<div class="m-tabpane" data-pane="${i}" ${i ? 'hidden' : ''}>${g.rows.length ? g.rows.map(card).join('') : '<div class="m-card m-empty">수강중인 과정이 없어요.</div>'}</div>`).join('')}
       ${cbtHead ? `<div class="m-sec"><div class="m-h"><h3>CBT 테스트</h3></div>${cbtRows.length ? `<div class="m-card m-list">${cbtRows.map(r => `<a href="#" data-proxy="${r.go}"><p>${esc(r.t)}</p></a>`).join('')}</div>` : '<div class="m-card m-empty">신청한 CBT 테스트가 없어요.</div>'}</div>` : ''}
@@ -494,7 +509,7 @@ function itpeMain() {
       </div>
       <div class="m-dgrid"><div><span>나의 진도</span><b>${esc(prog || '-')}</b></div><div><span>총 차시</span><b>${esc(total || lessons.length + '차시')}</b></div><div><span>종료일</span><b class="${/D-\d{1,2}\]/.test(end) ? 'pink' : ''}">${esc((end.match(/D-\d+/) || [end])[0] || '-')}</b></div></div>
       ${start || end ? `<p class="m-meta">${esc(start)} 시작 · ${esc(end.replace(/\[.*\]/, '').trim())} 종료</p>` : ''}
-      ${modes.length > 1 ? `<div class="m-pmode">${modes.map(x => `<button type="button" class="${x === mode ? 'on' : ''}" data-mode="${esc(x)}">${esc(label[x] || x)}</button>`).join('')}</div><p class="m-phint">어느 플레이어로 보셔도 같은 내용이에요. 데이터가 느리면 모바일 저화질을 고르세요.</p>` : ''}
+      ${modes.length > 1 ? `<div class="m-pmode">${modes.map(x => `<button type="button" class="${x === mode ? 'm-on' : ''}" data-mode="${esc(x)}">${esc(label[x] || x)}</button>`).join('')}</div><p class="m-phint">어느 플레이어로 보셔도 같은 내용이에요. 데이터가 느리면 모바일 저화질을 고르세요.</p>` : ''}
       <div class="m-sec"><div class="m-h"><h3>차시 목록</h3>${back ? `<a href="${esc(href(back))}">내 강의 목록 ›</a>` : ''}</div>
       ${lessons.map(l => `<div class="m-card m-lesson ${/완료/.test(l.st) ? 'done' : ''} ${l === next ? 'now' : ''}">
         <div class="no">${esc(l.no)}</div>
@@ -573,14 +588,14 @@ function itpeMain() {
       if (px && px.dataset.proxy && clickProxy.has(px.dataset.proxy)) { e.preventDefault(); clickProxy.get(px.dataset.proxy).click(); return; }
       const tb = e.target.closest('[data-tab]');
       if (tb) {
-        $$('[data-tab]', root).forEach(b => b.classList.toggle('on', b === tb));
+        $$('[data-tab]', root).forEach(b => b.classList.toggle('m-on', b === tb));
         $$('[data-pane]', root).forEach(p => { p.hidden = p.dataset.pane !== tb.dataset.tab; });
         return;
       }
       const md = e.target.closest('[data-mode]');
       if (md) {
         const m = md.dataset.mode; localStorage.setItem('itpePlayer', m);
-        $$('[data-mode]', root).forEach(b => b.classList.toggle('on', b === md));
+        $$('[data-mode]', root).forEach(b => b.classList.toggle('m-on', b === md));
         $$('[data-lesson]', root).forEach(b => { const l = lessonsNow[+b.dataset.lesson]; const x = l && (l.btns.find(y => y.lab === m) || l.btns[0]); if (x) b.dataset.proxy = x.go; });
       }
     });
