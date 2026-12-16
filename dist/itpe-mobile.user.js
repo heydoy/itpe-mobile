@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ITPE 모바일 화면 (비공식)
 // @namespace    itpe-mobile
-// @version      0.2.0
+// @version      0.3.0
 // @description  itpe.co.kr 화면을 모바일에 맞게 다시 그려주는 비공식 유저스크립트입니다. 사이트의 원래 링크와 기능은 그대로 사용합니다.
 // @match        https://itpe.co.kr/*
 // @match        https://www.itpe.co.kr/*
@@ -652,18 +652,121 @@ function itpeMain() {
     document.documentElement.classList.add('itpeM');
   };
   if (isPlayer) {
-    // 플레이어는 원래 화면을 그대로 두고 폭만 맞춥니다.
+    // ---------- 동영상 플레이어 ----------
+    // 원래 플레이어(진도 저장 등)는 그대로 두고, 영상만 화면에 꽉 차게 보이게 합니다.
+    // 가로로 돌리면 전체 화면, 세로일 때는 위에 영상, 아래에 큰 조작 버튼을 둡니다.
     const head = document.head || document.documentElement;
     let vp = document.querySelector('meta[name=viewport]');
     if (!vp) { vp = document.createElement('meta'); vp.name = 'viewport'; head.appendChild(vp); }
     vp.content = 'width=device-width, initial-scale=1, viewport-fit=cover';
-    const st = document.createElement('style');
-    st.textContent = 'html,body{min-width:0!important;width:100%!important;overflow-x:hidden!important;margin:0!important;background:#000}'
-      + 'body *{max-width:100vw!important;box-sizing:border-box}'
-      + 'video,iframe,embed,object{width:100vw!important;height:auto!important;aspect-ratio:16/9;display:block}'
-      + 'img{height:auto!important}'
-      + 'h1,h2,.title,.tlt{font-size:15px!important;line-height:1.4!important;padding:10px 12px!important;margin:0!important;color:#fff!important;background:#111!important;white-space:normal!important}';
-    head.appendChild(st);
+    const PCSS = `
+      html.itpeP,html.itpeP body{margin:0!important;min-width:0!important;width:100%!important;height:100%!important;overflow:hidden!important;background:#000!important}
+      #itpeP{position:fixed;inset:0;z-index:2147483000;background:#0b0d0a;color:#fff;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;display:flex;flex-direction:column}
+      #itpeP *{box-sizing:border-box}
+      #itpeP .pt{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;min-height:52px}
+      #itpeP .pt b{flex:1;font-size:14px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      #itpeP button{font:inherit;color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;width:auto!important;height:auto!important;min-width:0!important;line-height:1.2!important;white-space:nowrap!important;margin:0!important;float:none!important;display:inline-flex!important;align-items:center;justify-content:center}
+      #itpeP .pt button{height:34px!important;padding:0 12px;font-size:12.5px;font-weight:700}
+      #itpeP .stage{width:100vw;aspect-ratio:16/9;background:#000;flex:none}
+      #itpeP .ctl{padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+      #itpeP .seek{display:flex;align-items:center;gap:10px;font-size:12px;color:#B9C2B3;font-variant-numeric:tabular-nums}
+      #itpeP .seek input{flex:1;accent-color:#9BD06C;height:28px}
+      #itpeP .row{display:flex;align-items:center;justify-content:center;gap:14px}
+      #itpeP .row button{width:56px!important;height:56px!important;border-radius:50%;font-size:13px;font-weight:800}
+      #itpeP .row .pp{width:76px!important;height:76px!important;background:#9BD06C;color:#16210f;font-size:26px}
+      #itpeP .opts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+      #itpeP .opts button{height:40px!important;padding:0 14px;font-size:13px;font-weight:700}
+      #itpeP .opts button.m-on{background:#9BD06C;color:#16210f}
+      #itpeP .hint{font-size:12px;color:#8C9688;text-align:center;margin:0}
+      video.itpeP-v{position:fixed!important;z-index:2147483001!important;left:0!important;top:var(--itpeP-top,60px)!important;width:100vw!important;height:56.25vw!important;max-width:none!important;max-height:none!important;margin:0!important;transform:none!important;background:#000!important;object-fit:contain!important;display:block!important;visibility:visible!important;opacity:1!important}
+      @media (orientation:landscape){
+        #itpeP .pt,#itpeP .ctl{display:none}
+        video.itpeP-v{top:0!important;height:100vh!important;height:100dvh!important}
+      }
+      #itpeP-off{position:fixed;right:10px;bottom:10px;z-index:2147483002;font:700 12px sans-serif;background:#37512F;color:#fff;border:0;border-radius:999px;padding:10px 14px}
+    `;
+    const fmt = t => { t = Math.max(0, Math.floor(t || 0)); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
+    const findVideo = () => {
+      let best = null, area = 0;
+      document.querySelectorAll('video').forEach(v => { const r = v.getBoundingClientRect(); const a = Math.max(1, r.width * r.height); if (a >= area) { area = a; best = v; } });
+      return best;
+    };
+    const build = v => {
+      if (document.getElementById('itpeP')) return;
+      const st = document.createElement('style'); st.textContent = PCSS; head.appendChild(st);
+      document.documentElement.classList.add('itpeP');
+      const title = (document.querySelector('h1,h2,.title,.tlt') || {}).textContent || document.title || '강의';
+      const root = document.createElement('div'); root.id = 'itpeP';
+      root.innerHTML = `
+        <div class="pt"><b></b><button type="button" data-a="close">닫기</button></div>
+        <div class="stage"></div>
+        <div class="ctl">
+          <div class="seek"><span class="cur">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><span class="dur">0:00</span></div>
+          <div class="row"><button type="button" data-a="back">-10초</button><button type="button" class="pp" data-a="pp" aria-label="재생">▶</button><button type="button" data-a="fwd">+10초</button></div>
+          <div class="opts">${[1, 1.25, 1.5, 1.75, 2].map(r => `<button type="button" data-rate="${r}">${r}x</button>`).join('')}<button type="button" data-a="full">⛶ 전체화면</button></div>
+          <p class="hint">휴대폰을 가로로 돌리면 화면에 꽉 차게 보여요.</p>
+        </div>`;
+      root.querySelector('.pt b').textContent = title.replace(/\s+/g, ' ').trim();
+      document.body.appendChild(root);
+      v.classList.add('itpeP-v');
+      v.controls = true;
+      // 아이폰: playsinline이 없으면 재생할 때 시스템 전체화면으로 열림
+      const place = () => { const s = root.querySelector('.stage'); document.documentElement.style.setProperty('--itpeP-top', s.getBoundingClientRect().top + 'px'); };
+      place(); addEventListener('resize', place); addEventListener('orientationchange', () => setTimeout(place, 300));
+      const rate = parseFloat(localStorage.getItem('itpeRate')) || 1;
+      const setRate = r => { v.playbackRate = r; v.defaultPlaybackRate = r; localStorage.setItem('itpeRate', r); root.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('m-on', +b.dataset.rate === r)); };
+      setRate(rate);
+      v.addEventListener('loadedmetadata', () => setRate(parseFloat(localStorage.getItem('itpeRate')) || 1));
+      v.addEventListener('ratechange', () => { if (Math.abs(v.playbackRate - (parseFloat(localStorage.getItem('itpeRate')) || 1)) > .01 && v.playbackRate > 0) localStorage.setItem('itpeRate', v.playbackRate); });
+      const range = root.querySelector('input'), cur = root.querySelector('.cur'), dur = root.querySelector('.dur'), pp = root.querySelector('.pp');
+      let dragging = false;
+      const sync = () => {
+        cur.textContent = fmt(v.currentTime); dur.textContent = fmt(v.duration);
+        if (!dragging && v.duration) range.value = Math.round(v.currentTime / v.duration * 1000);
+        pp.textContent = v.paused ? '▶' : '❚❚';
+      };
+      ['timeupdate', 'play', 'pause', 'durationchange', 'loadedmetadata'].forEach(e => v.addEventListener(e, sync)); sync();
+      range.addEventListener('input', () => { dragging = true; if (v.duration) cur.textContent = fmt(range.value / 1000 * v.duration); });
+      range.addEventListener('change', () => { if (v.duration) v.currentTime = range.value / 1000 * v.duration; dragging = false; });
+      const full = () => {
+        if (v.requestFullscreen) v.requestFullscreen().catch(() => v.webkitEnterFullscreen && v.webkitEnterFullscreen());
+        else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+      };
+      root.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        const a = b.dataset.a;
+        if (b.dataset.rate) setRate(+b.dataset.rate);
+        else if (a === 'pp') { if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }
+        else if (a === 'back') v.currentTime = Math.max(0, v.currentTime - 10);
+        else if (a === 'fwd') v.currentTime = Math.min(v.duration || 1e9, v.currentTime + 10);
+        else if (a === 'full') full();
+        else if (a === 'close') { if (history.length > 1) history.back(); else window.close(); }
+      });
+      const off = document.createElement('button'); off.id = 'itpeP-off'; off.textContent = '원래 플레이어';
+      off.style.display = 'none';
+      off.onclick = () => { root.remove(); v.classList.remove('itpeP-v'); document.documentElement.classList.remove('itpeP'); off.remove(); };
+      document.body.appendChild(off);
+      root.querySelector('.hint').insertAdjacentHTML('afterend', '<p class="hint"><a href="#" style="color:#9BD06C" data-off>원래 플레이어로 보기</a></p>');
+      root.querySelector('[data-off]').onclick = e => { e.preventDefault(); off.onclick(); };
+    };
+    const fallback = () => {
+      // video 태그가 없는 플레이어(유튜브 등): 영상 영역만 폭에 맞춥니다.
+      const st = document.createElement('style');
+      st.textContent = 'html,body{min-width:0!important;width:100%!important;overflow-x:hidden!important;margin:0!important;background:#000}'
+        + 'body *{max-width:100vw!important;box-sizing:border-box}'
+        + 'iframe,embed,object{width:100vw!important;height:auto!important;aspect-ratio:16/9;display:block}'
+        + 'img{height:auto!important}'
+        + 'h1,h2,.title,.tlt{font-size:15px!important;line-height:1.4!important;padding:10px 12px!important;margin:0!important;color:#fff!important;background:#111!important;white-space:normal!important}';
+      head.appendChild(st);
+      document.querySelectorAll('iframe').forEach(f => { f.setAttribute('allowfullscreen', ''); f.setAttribute('allow', ((f.getAttribute('allow') || '') + '; fullscreen; autoplay').replace(/^; /, '')); });
+    };
+    let tries = 0;
+    const look = () => {
+      const v = findVideo();
+      if (v) { try { build(v); } catch (e) { console.warn('[ITPE 모바일]', e); fallback(); } return; }
+      if (++tries < 40) setTimeout(look, 250); else fallback();
+    };
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', look) : look();
     return;
   }
   early();
