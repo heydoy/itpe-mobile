@@ -86,6 +86,7 @@ function itpeMain() {
   #itpeM a{color:inherit;text-decoration:none}
   #itpeM button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0}
   #itpeM svg{display:block}
+  #itpeM .m-card{background:#fff}
   .m-appbar{position:sticky;top:0;z-index:9990;display:flex;align-items:center;gap:2px;height:56px;padding:0 6px 0 16px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .m-logo{margin-right:auto;display:flex;align-items:center}
   .m-logo img{height:26px;width:auto}
@@ -167,6 +168,64 @@ function itpeMain() {
   .m-acc .pad{height:8px}
   .m-mfoot{margin:16px 16px 40px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .m-mfoot a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;font-weight:600}
+  .m-subnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .m-subnav::-webkit-scrollbar{display:none}
+  .m-me{padding:18px 16px 0;display:flex;align-items:center;gap:12px}
+  .m-me .av{width:46px;height:46px;border-radius:50%;background:var(--g100);display:grid;place-items:center;font-weight:800;color:var(--g800)}
+  .m-me b{font-size:17px}.m-me p{margin:2px 0 0;font-size:12.5px;color:var(--ink3)}
+  .m-stats{margin:14px 16px 0;display:grid;grid-template-columns:repeat(3,1fr)}
+  .m-stats div{padding:13px 0;text-align:center;border-right:1px solid var(--line)}.m-stats div:last-child{border-right:0}
+  .m-stats b{display:block;font-size:20px;color:var(--g800)}.m-stats span{font-size:11.5px;color:var(--ink3)}
+  #itpeM .m-resume{display:block;width:calc(100% - 32px);text-align:left;margin:14px 16px 0;padding:18px;border-radius:20px;background:var(--g900);color:#fff}
+  .m-resume small{font-size:12px;color:#B9D49F;font-weight:700}
+  .m-resume h4{font-size:16px;line-height:1.4;margin:6px 0 0}
+  .m-resume .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.18);margin-top:14px;overflow:hidden}
+  .m-resume .bar i{display:block;height:100%;background:#9BD06C}
+  .m-resume .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:12px}
+  .m-play{flex:none;height:38px;padding:0 14px;border-radius:11px;background:#9BD06C;color:var(--g900);font-weight:800;font-size:13px;display:inline-flex;align-items:center}
+  .m-tabs{position:sticky;top:56px;z-index:5;display:flex;gap:18px;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--line);margin-top:20px;overflow-x:auto;scrollbar-width:none}
+  #itpeM .m-tabs button{flex:none;height:46px;font-size:15px;font-weight:700;color:var(--ink3);position:relative}
+  #itpeM .m-tabs button.on{color:var(--ink)}
+  .m-tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+  .m-tabs button span{font-size:12px;margin-left:3px;color:var(--g500)}
+  #itpeM .m-mc{display:block;width:calc(100% - 32px);text-align:left;margin:12px 16px 0;padding:15px 16px}
+  .m-mc.wait{background:#FAFBF8!important;border-style:dashed!important}
+  .m-mc .top{display:flex;align-items:center;gap:6px}
+  .m-st{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:#EEF0EC;color:var(--ink3)}
+  .m-st.on{background:#FFF0E6;color:#E0681B}
+  .m-mc .dd{margin-left:auto;font-size:12px;font-weight:700;color:var(--ink3)}.m-mc .dd.warn{color:var(--pink)}
+  .m-mc h4{font-size:15px;line-height:1.4;margin:8px 0 0}
+  .m-mc .meta,.m-meta{font-size:12px;color:var(--ink3);margin:4px 0 0}
+  .m-meta{padding:8px 16px 0}
+  .m-pbar{height:6px;border-radius:99px;background:#EDF0EA;margin-top:12px;overflow:hidden}
+  .m-pbar i{display:block;height:100%;background:var(--g500);border-radius:99px}
+  .m-mc .pi{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:6px}.m-mc .pi b{color:var(--g800)}
+  .m-empty{margin:12px 16px 0;padding:18px;text-align:center;font-size:13px;color:var(--ink3)}
+  .m-sec .m-empty{margin:0}
+  .m-list small.ok,.ok{color:var(--g600)!important;font-weight:700}
+  .pink{color:var(--pink)!important}
+  .m-ch{display:flex;gap:12px;align-items:flex-start;padding:18px 16px 0}
+  .m-ch img{width:92px;height:auto;border-radius:10px;flex:none;border:1px solid var(--line)}
+  .m-ch h3{font-size:17px;line-height:1.4;margin:0 0 6px;letter-spacing:-.02em}
+  .m-dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px 0}
+  .m-dgrid div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .m-dgrid span{display:block;font-size:11px;color:var(--ink3)}.m-dgrid b{font-size:16px;color:var(--g800)}
+  .m-pmode{display:flex;gap:6px;padding:14px 16px 0;overflow-x:auto;scrollbar-width:none}
+  #itpeM .m-pmode button{flex:none;height:32px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+  #itpeM .m-pmode button.on{background:var(--g800);border-color:var(--g800);color:#fff}
+  .m-phint{padding:8px 16px 0;margin:0;font-size:11.5px;color:var(--ink3)}
+  .m-lesson{display:flex;gap:12px;align-items:flex-start;padding:14px;margin-bottom:8px}
+  .m-lesson .no{width:28px;height:28px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink2);flex:none}
+  .m-lesson.done .no{background:var(--g100);color:var(--g600)}
+  .m-lesson.now{border-color:var(--g500)!important;background:var(--g50)!important}
+  .m-lesson .lb{flex:1;min-width:0}.m-lesson .lb b{font-size:14.5px}.m-lesson .lb p{font-size:12px;color:var(--ink3);margin:3px 0 0}
+  .m-lesson .m-pbar{height:4px;margin-top:8px}
+  .m-lesson .files{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .m-lesson .files a{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:7px;background:#FDECEC;color:#C43434!important}
+  #itpeM .m-lplay{width:40px;height:40px;border-radius:50%;background:var(--g800);color:#fff;flex:none;font-size:13px}
+  .m-nextbar{position:sticky;bottom:62px;margin:16px 0 0;display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border-top:1px solid var(--line)}
+  .m-nextbar div{flex:1;min-width:0}.m-nextbar small{font-size:11px;color:var(--ink3)}.m-nextbar b{display:block;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #itpeM .m-btn{height:42px;padding:0 18px;border-radius:12px;background:var(--g800);color:#fff;font-weight:800}
   .m-fab{position:fixed;right:16px;bottom:16px;z-index:99999;background:#37512F;color:#fff;font:700 13px/1 -apple-system,sans-serif;padding:12px 16px;border-radius:999px;border:0;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
   `;
 
@@ -195,7 +254,7 @@ function itpeMain() {
     const memText = txt($('.mem_list'));
     const loggedIn = /로그아웃/.test(memText);
     const findA = re => $$('a').find(a => re.test(txt(a)));
-    const name = loggedIn ? (($$('.mem_list li, .mem_list a').map(txt).find(t => /님$/.test(t))) || '') : '';
+    const name = loggedIn ? (($$('.mem_list li').map(txt).find(t => t && !/로그아웃|회원가입|로그인|마이페이지/.test(t))) || '').replace(/\s*님$/, '') : '';
     const mode = /menuType=off/.test(location.search) || /오프라인/.test(txt($('.page_chg_btn a.active'))) ? 'off' : 'on';
     // 메뉴 트리: #gnb > li[id] > a + ul.subgnb* > li > a
     const cats = $$('#gnb > li[id]').map(li => {
@@ -209,7 +268,7 @@ function itpeMain() {
       login: href(findA(/^로그인$/)) || '/main/login.do?menuType=on',
       logout: loggedIn ? href(findA(/^로그아웃$/)) : null,
       join: href(findA(/^회원가입$/)) || '/member/MberInsertView.do?menuType=on',
-      mypage: href(findA(/^마이페이지$/)),
+      mypage: (findA(/^마이페이지$/) && href(findA(/^마이페이지$/))) || '/mypage/main.do',
       qna: href(findA(/^Q&A 및 교육\/컨설팅 문의$/)),
       notice: href($$('#footer_wrap a').find(a => txt(a) === '공지사항')),
       faq: href($$('#footer_wrap a').find(a => txt(a) === 'FAQ')),
@@ -326,10 +385,133 @@ function itpeMain() {
       (주)아이티피이 · 교육문의 02-6406-0080<br>이 화면은 비공식 모바일 보기입니다.<br><button type="button" data-pc>PC 화면으로 보기</button></div>`;
   }
 
+
+  // ---------- 마이페이지 (내 강의실) ----------
+  // 표의 머리글(제목, 학습기간, 진도율 …)을 기준으로 읽어서 클래스 이름이 바뀌어도 버티게 합니다.
+  const headsOf = t => $$('thead th', t).map(txt);
+  const tablesWith = (...words) => $$('#container table').filter(t => { const h = headsOf(t).join('|'); return words.every(w => h.indexOf(w) >= 0); });
+  const col = (heads, re) => heads.findIndex(h => re.test(h));
+  const ddayOf = s => {
+    const m = String(s).match(/(\d{4})[-.](\d{2})[-.](\d{2})\s*$/);
+    if (!m) return null;
+    const end = new Date(+m[1], +m[2] - 1, +m[3]); const now = new Date(); now.setHours(0, 0, 0, 0);
+    return Math.round((end - now) / 864e5);
+  };
+  const clickProxy = new Map(); let proxyId = 0; let lessonsNow = [];
+  const proxy = el => { if (!el) return ''; const id = 'p' + (++proxyId); clickProxy.set(id, el); return id; };
+  const sideMenu = () => {
+    const links = $$('#left_wrap ul li a');
+    if (!links.length) return '';
+    return `<div class="m-subnav">${links.map(a => `<a class="m-chip ${a.closest('li.active') || a.classList.contains('active') || a.classList.contains('on') ? 'on' : ''}" href="${esc(href(a))}">${esc(txt(a))}</a>`).join('')}</div>`;
+  };
+
+  function mypage(S) {
+    const courseTables = tablesWith('진도율');
+    if (!courseTables.length) return '';
+    const tabNames = $$('#main_wrap a, #main_wrap li, #main_wrap button').map(txt).filter(t => /과정$/.test(t) && t.length < 30);
+    const uniqTabs = tabNames.filter((t, i) => tabNames.indexOf(t) === i);
+    const groups = courseTables.map((t, gi) => {
+      const h = headsOf(t);
+      const iT = col(h, /제목|과정/), iP = col(h, /학습기간|기간/), iR = col(h, /진도/), iS = col(h, /상태/);
+      const rows = $$('tbody tr', t).map(tr => {
+        const td = $$(':scope > td', tr);
+        if (td.length < 3) return null;
+        const btn = $('button, a[onclick], input[type=button]', td[td.length - 1]) || $('button, a[onclick]', tr);
+        const period = txt(td[iP]);
+        return { t: txt(td[iT]), period, rate: parseFloat(txt(td[iR])) || 0, rateTxt: txt(td[iR]), st: txt(td[iS]), dday: ddayOf(period), go: proxy(btn) };
+      }).filter(Boolean);
+      return { name: uniqTabs[gi] || (gi ? '모의고사 · 기출 · FR' : '이론 과정'), rows };
+    });
+    const all = groups.reduce((a, g) => a.concat(g.rows), []);
+    const ing = all.filter(r => /학습중/.test(r.st));
+    const wait = all.filter(r => /대기/.test(r.st));
+    const resume = ing.filter(r => r.rate > 0 && r.rate < 100).sort((a, b) => b.rate - a.rate)[0] || ing[0];
+
+    const qnaT = tablesWith('분류', '등록일')[0] || tablesWith('제목', '등록일', '상태')[0];
+    const qna = qnaT ? $$('tbody tr', qnaT).map(tr => {
+      const h = headsOf(qnaT), td = $$(':scope > td', tr); if (td.length < 3) return null;
+      const a = $('a', td[col(h, /제목/)]) || $('a', tr);
+      return { t: txt(td[col(h, /제목/)]), d: txt(td[col(h, /등록일/)]), st: txt(td[col(h, /상태/)]), h: a ? href(a) : '', go: a ? '' : proxy(tr) };
+    }).filter(Boolean) : [];
+    const cbtHead = $$('#main_wrap h1, #main_wrap h2, #main_wrap h3, #main_wrap h4, #main_wrap strong, #main_wrap .tlt').find(e => /CBT/.test(txt(e)));
+    let cbtRows = [];
+    if (cbtHead) {
+      let n = cbtHead; let t = null;
+      for (let i = 0; i < 8 && n && !t; i++) { n = n.nextElementSibling || (n.parentElement && n.parentElement.nextElementSibling); if (n) t = n.tagName === 'TABLE' ? n : $('table', n); }
+      if (t) cbtRows = $$('tbody tr', t).filter(tr => $$('td', tr).length > 2).map(tr => ({ t: txt($$('td', tr)[1] || tr), go: proxy($('button, a', tr)) }));
+    }
+
+    const card = r => `<button type="button" class="m-card m-mc ${/대기/.test(r.st) ? 'wait' : ''}" data-proxy="${r.go}">
+      <div class="top"><span class="m-st ${/학습중/.test(r.st) ? 'on' : ''}">${esc(r.st || '수강')}</span>${r.dday != null ? `<span class="dd ${r.dday <= 7 ? 'warn' : ''}">${r.dday >= 0 ? 'D-' + r.dday : '종료'}</span>` : ''}</div>
+      <h4>${esc(r.t)}</h4><p class="meta">${esc(r.period)}</p>
+      ${/대기/.test(r.st) ? '' : `<div class="m-pbar"><i style="width:${Math.min(100, r.rate)}%"></i></div><div class="pi"><span>${r.rate ? '진도율' : '아직 시작 전이에요'}</span><b>${esc(r.rateTxt)}</b></div>`}
+    </button>`;
+    const tabs = groups.length > 1 ? `<div class="m-tabs">${groups.map((g, i) => `<button type="button" class="${i ? '' : 'on'}" data-tab="${i}">${esc(g.name)}<span>${g.rows.length}</span></button>`).join('')}</div>` : '<div class="m-tabs"><button class="on" type="button">수강중인 과정</button></div>';
+
+    return `${sideMenu()}
+      <div class="m-me"><div class="av">${esc((S.name || '나')[0])}</div><div><b>${esc(S.name || '내 강의실')}</b><p>수강중인 과정 ${all.length}개</p></div></div>
+      <div class="m-card m-stats"><div><b>${ing.length}</b><span>학습중</span></div><div><b>${wait.length}</b><span>학습대기</span></div><div><b>${qna.length}</b><span>내 문의</span></div></div>
+      ${resume ? `<button type="button" class="m-resume" data-proxy="${resume.go}"><small>이어서 학습하기</small><h4>${esc(resume.t)}</h4>
+        <div class="bar"><i style="width:${Math.min(100, resume.rate)}%"></i></div>
+        <div class="row"><span>진도율 ${esc(resume.rateTxt)}${resume.dday != null ? ' · 종료까지 ' + resume.dday + '일' : ''}</span><span class="m-play">▶ 강의실 입장</span></div></button>` : ''}
+      ${tabs}
+      ${groups.map((g, i) => `<div class="m-tabpane" data-pane="${i}" ${i ? 'hidden' : ''}>${g.rows.length ? g.rows.map(card).join('') : '<div class="m-card m-empty">수강중인 과정이 없어요.</div>'}</div>`).join('')}
+      ${cbtHead ? `<div class="m-sec"><div class="m-h"><h3>CBT 테스트</h3></div>${cbtRows.length ? `<div class="m-card m-list">${cbtRows.map(r => `<a href="#" data-proxy="${r.go}"><p>${esc(r.t)}</p></a>`).join('')}</div>` : '<div class="m-card m-empty">신청한 CBT 테스트가 없어요.</div>'}</div>` : ''}
+      ${qna.length ? `<div class="m-sec"><div class="m-h"><h3>내 Q&amp;A</h3><a href="${esc(S.qna)}">문의하기 ›</a></div><div class="m-card m-list">${qna.map(q => `<a href="${esc(q.h || '#')}" ${q.go ? `data-proxy="${q.go}"` : ''}><p>${esc(q.t)}</p><small class="${/완료/.test(q.st) ? 'ok' : ''}">${esc(q.st || q.d)}</small></a>`).join('')}</div></div>` : ''}
+    `;
+  }
+
+  // ---------- 강의실 입장 (차시 목록) ----------
+  function classroom(S) {
+    const lt = tablesWith('차시')[0];
+    if (!lt) return '';
+    const h = headsOf(lt);
+    const iN = col(h, /^차시$/), iT = col(h, /강의명|제목/), iF = col(h, /교안|자료/), iTm = col(h, /학습시간|시간/), iB = [/학습수강/, /수강|강의듣기|보기/].map(r => col(h, r)).find(i => i >= 0), iS = col(h, /상태/);
+    const lessons = $$('tbody tr', lt).map(tr => {
+      const td = $$(':scope > td', tr); if (td.length < 3) return null;
+      const btns = iB != null && iB >= 0 ? $$('button, a[onclick], input[type=button]', td[iB]) : $$('button', tr);
+      const files = iF >= 0 ? $$('a', td[iF]).map((a, k) => { const img = $('img', a); const lab = (img && (img.alt || img.src.split('/').pop())) || txt(a) || '교안'; return { lab: /pdf/i.test(lab) ? 'PDF' : /hwp|한글/i.test(lab) ? '한글' : /ppt/i.test(lab) ? 'PPT' : '교안 ' + (k + 1), go: proxy(a) }; }) : [];
+      const tm = txt(td[iTm]); const m = tm.match(/(\d+)분\s*(\d+)초\s*\/\s*(\d+)분/);
+      const pct = m ? Math.min(100, Math.round(((+m[1]) * 60 + (+m[2])) / ((+m[3]) * 60) * 100)) : 0;
+      return { no: txt(td[iN]), t: txt(td[iT]), tm, pct, st: txt(td[iS]), files, btns: btns.map(b => ({ lab: txt(b) || b.value || '재생', go: proxy(b) })) };
+    }).filter(Boolean);
+    const modes = []; lessons.forEach(l => l.btns.forEach(b => { if (modes.indexOf(b.lab) < 0) modes.push(b.lab); }));
+    const saved = localStorage.getItem('itpePlayer');
+    const mode = modes.indexOf(saved) >= 0 ? saved : (modes.indexOf('모바일') >= 0 ? '모바일' : modes[0]);
+    const label = { '웹기반': '웹 플레이어', '모바일': '모바일 저화질', '학습하기': '유튜브', '설치': '앱(구간반복)' };
+    const head = $$('#main_wrap h1, #main_wrap h2, #main_wrap h3, #main_wrap .tlt').map(txt).find(t => t.length > 8 && !/마이페이지/.test(t)) || '강의실';
+    const info = k => { const el = $$('#main_wrap th, #main_wrap dt, #main_wrap span, #main_wrap strong, #main_wrap td').find(e => txt(e) === k); return el && el.nextElementSibling ? txt(el.nextElementSibling) : ''; };
+    const total = info('총차시'), prog = info('나의 진도'), start = info('시작일'), end = info('종료일');
+    const thumb = $$('#main_wrap img').find(i => i.naturalWidth > 80 || i.width > 80);
+    const next = lessons.find(l => !/완료/.test(l.st)) || lessons[0];
+    lessonsNow = lessons;
+    const playFor = l => { const b = l.btns.find(x => x.lab === mode) || l.btns[0]; return b ? b.go : ''; };
+    const back = $$('#left_wrap ul li a').find(a => /수강과정|메인/.test(txt(a)));
+    return `
+      <div class="m-ch">
+        ${thumb ? `<img src="${esc(thumb.getAttribute('src'))}" alt="">` : ''}
+        <div><h3>${esc(head.replace(/^\[[^\]]+\]\s*/, ''))}</h3>${/^\[/.test(head) ? `<span class="m-tag">${esc(head.match(/^\[([^\]]+)\]/)[1])}</span>` : ''}</div>
+      </div>
+      <div class="m-dgrid"><div><span>나의 진도</span><b>${esc(prog || '-')}</b></div><div><span>총 차시</span><b>${esc(total || lessons.length + '차시')}</b></div><div><span>종료일</span><b class="${/D-\d{1,2}\]/.test(end) ? 'pink' : ''}">${esc((end.match(/D-\d+/) || [end])[0] || '-')}</b></div></div>
+      ${start || end ? `<p class="m-meta">${esc(start)} 시작 · ${esc(end.replace(/\[.*\]/, '').trim())} 종료</p>` : ''}
+      ${modes.length > 1 ? `<div class="m-pmode">${modes.map(x => `<button type="button" class="${x === mode ? 'on' : ''}" data-mode="${esc(x)}">${esc(label[x] || x)}</button>`).join('')}</div><p class="m-phint">어느 플레이어로 보셔도 같은 내용이에요. 데이터가 느리면 모바일 저화질을 고르세요.</p>` : ''}
+      <div class="m-sec"><div class="m-h"><h3>차시 목록</h3>${back ? `<a href="${esc(href(back))}">내 강의 목록 ›</a>` : ''}</div>
+      ${lessons.map(l => `<div class="m-card m-lesson ${/완료/.test(l.st) ? 'done' : ''} ${l === next ? 'now' : ''}">
+        <div class="no">${esc(l.no)}</div>
+        <div class="lb"><b>${esc(l.t)}</b><p>${esc(l.tm)}${l.st ? ` · <span class="${/완료/.test(l.st) ? 'ok' : 'pink'}">${esc(l.st)}</span>` : ''}</p>
+          <div class="m-pbar"><i style="width:${l.pct}%"></i></div>
+          ${l.files.length ? `<div class="files">${l.files.map(f => `<a href="#" data-proxy="${f.go}">${esc(f.lab)}</a>`).join('')}</div>` : ''}</div>
+        <button type="button" class="m-lplay" aria-label="재생" data-proxy="${playFor(l)}" data-lesson="${lessons.indexOf(l)}">▶</button>
+      </div>`).join('')}</div>
+      ${next ? `<div class="m-nextbar"><div><small>${/완료/.test(next.st) ? '다시 보기' : '다음 차시'}</small><b>${esc(next.t)}</b></div><button type="button" class="m-btn" data-proxy="${playFor(next)}" data-lesson="${lessons.indexOf(next)}">재생</button></div>` : ''}
+    `;
+  }
+
   // ---------- 페이지별 처리 ----------
   const routes = [
     { test: () => /^\/($|Main\.do|index)/i.test(P), full: true, active: 'home', render: home },
-    // 마이페이지, 강의실 상세 등은 로그인 화면 구조 확인 후 추가 예정
+    { test: () => /^\/mypage\/main\.do/i.test(P), full: true, active: 'my', render: mypage },
+    { test: () => /^\/mypage\/classRoom\.do/i.test(P), full: true, active: 'my', render: classroom },
   ];
 
 
@@ -386,7 +568,21 @@ function itpeMain() {
       const o = e.target.closest('[data-open]');
       if (o) { open(e); if (o.dataset.open === 'search') setTimeout(() => $('input', dr).focus(), 250); return; }
       if (e.target.closest('[data-close]')) { close(); return; }
-      if (e.target.closest('[data-pc]')) { e.preventDefault(); setPref('0'); }
+      if (e.target.closest('[data-pc]')) { e.preventDefault(); setPref('0'); return; }
+      const px = e.target.closest('[data-proxy]');
+      if (px && px.dataset.proxy && clickProxy.has(px.dataset.proxy)) { e.preventDefault(); clickProxy.get(px.dataset.proxy).click(); return; }
+      const tb = e.target.closest('[data-tab]');
+      if (tb) {
+        $$('[data-tab]', root).forEach(b => b.classList.toggle('on', b === tb));
+        $$('[data-pane]', root).forEach(p => { p.hidden = p.dataset.pane !== tb.dataset.tab; });
+        return;
+      }
+      const md = e.target.closest('[data-mode]');
+      if (md) {
+        const m = md.dataset.mode; localStorage.setItem('itpePlayer', m);
+        $$('[data-mode]', root).forEach(b => b.classList.toggle('on', b === md));
+        $$('[data-lesson]', root).forEach(b => { const l = lessonsNow[+b.dataset.lesson]; const x = l && (l.btns.find(y => y.lab === m) || l.btns[0]); if (x) b.dataset.proxy = x.go; });
+      }
     });
   }
 
@@ -440,7 +636,21 @@ function itpeMain() {
     const st = document.createElement('style'); st.id = 'itpeM-css'; st.textContent = CSS; head.appendChild(st);
     document.documentElement.classList.add('itpeM');
   };
-  if (isPlayer) return; // 플레이어 화면은 로그인 후 구조 확인 뒤 처리 예정
+  if (isPlayer) {
+    // 플레이어는 원래 화면을 그대로 두고 폭만 맞춥니다.
+    const head = document.head || document.documentElement;
+    let vp = document.querySelector('meta[name=viewport]');
+    if (!vp) { vp = document.createElement('meta'); vp.name = 'viewport'; head.appendChild(vp); }
+    vp.content = 'width=device-width, initial-scale=1, viewport-fit=cover';
+    const st = document.createElement('style');
+    st.textContent = 'html,body{min-width:0!important;width:100%!important;overflow-x:hidden!important;margin:0!important;background:#000}'
+      + 'body *{max-width:100vw!important;box-sizing:border-box}'
+      + 'video,iframe,embed,object{width:100vw!important;height:auto!important;aspect-ratio:16/9;display:block}'
+      + 'img{height:auto!important}'
+      + 'h1,h2,.title,.tlt{font-size:15px!important;line-height:1.4!important;padding:10px 12px!important;margin:0!important;color:#fff!important;background:#111!important;white-space:normal!important}';
+    head.appendChild(st);
+    return;
+  }
   early();
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', mount) : mount();
 }
