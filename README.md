@@ -16,30 +16,36 @@
 
 ## 설치
 
-### 1. 휴대폰 크롬 (북마크로 실행)
+### 1. 아이폰 (사파리, 추천)
 
-모바일 크롬은 확장 프로그램이 안 되므로 북마크로 실행합니다.
+아이폰에서는 크롬을 포함한 모든 브라우저가 북마크로 스크립트를 실행하는 것을 막습니다. 대신 무료 앱 **Userscripts**를 쓰면 itpe.co.kr을 열 때마다 자동으로 적용됩니다.
 
-1. 휴대폰 크롬에서 아무 페이지나 북마크(☆)로 저장합니다.
-2. 북마크 목록에서 방금 만든 북마크를 **수정**합니다.
-   - 이름: `itpe모바일`
-   - URL: 아래 코드를 통째로 붙여넣기
+1. App Store에서 [**Userscripts**](https://apps.apple.com/app/userscripts/id1463298887) (개발자 Justin Wasack)를 설치합니다.
+2. 앱을 한 번 열고, 스크립트를 저장할 폴더를 정합니다. "나의 iPhone" 아래 아무 폴더나 괜찮습니다.
+3. **설정 → 앱 → Safari → 확장 프로그램 → Userscripts**를 켜고, 웹사이트 권한을 **허용**으로 바꿉니다.
+4. 사파리에서 [이 주소](https://github.com/heydoy/itpe-mobile/raw/main/dist/itpe-mobile.user.js)를 엽니다. 주소창 왼쪽의 **가가(또는 퍼즐) 아이콘 → Userscripts → 설치(Install)**를 누릅니다.
+5. itpe.co.kr을 열면 바로 모바일 화면으로 나옵니다.
+
+**업데이트:** 4번 주소를 다시 열고 설치를 한 번 더 누르면 최신 버전으로 바뀝니다.
+
+> 아이폰 크롬은 확장 프로그램을 지원하지 않습니다. 아이폰에서는 사파리를 사용해 주세요.
+
+### 2. 안드로이드
+
+- **Firefox (추천):** Firefox 앱에 [Tampermonkey](https://addons.mozilla.org/firefox/addon/tampermonkey/) 부가기능을 설치하고, [`itpe-mobile.user.js`](https://github.com/heydoy/itpe-mobile/raw/main/dist/itpe-mobile.user.js)를 열어 설치합니다. 이후 자동으로 적용됩니다.
+- **크롬 (북마크로 실행):** 모바일 크롬은 확장 프로그램이 안 되므로 북마크로 실행합니다.
+  1. 아무 페이지나 북마크(☆)로 저장한 뒤, 북마크를 **수정**해서 이름은 `itpe모바일`, URL은 아래 코드로 바꿉니다.
      ```
      javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/heydoy/itpe-mobile@main/dist/itpe-mobile.min.js';document.body.appendChild(s)})()
      ```
-3. itpe.co.kr에 들어간 뒤, **주소창에 `itpe모바일`을 입력**하고 아래에 뜨는 북마크(☆ 표시)를 누릅니다.
+  2. itpe.co.kr에 들어간 뒤 **주소창에 `itpe모바일`을 입력**하고, 아래에 뜨는 북마크(☆ 표시)를 누릅니다.
+  3. 한 번 실행하면 사이트 안에서 이동해도 모바일 화면이 유지됩니다. 새로고침하거나 새 탭으로 열면 다시 실행합니다.
 
-한 번 실행하면 사이트 안에서 다른 페이지로 이동해도 모바일 화면이 유지됩니다. 새로고침하거나 새 탭으로 열면 다시 실행하면 됩니다.
+  > 외부 서버 없이 쓰려면 `dist/bookmarklet-inline.txt`의 내용을 URL에 넣어도 됩니다.
 
-> 외부 서버 없이 쓰고 싶다면 `dist/bookmarklet-inline.txt`의 내용을 URL에 넣어도 됩니다. (길어서 PC 크롬에서 만든 뒤 동기화하는 것을 권합니다.)
+### 3. PC (크롬, 엣지, 파이어폭스)
 
-### 2. PC 크롬 / 안드로이드 Firefox / 아이폰 사파리 (자동 실행)
-
-- PC 크롬, 엣지: [Tampermonkey](https://www.tampermonkey.net/) 설치 후 [`dist/itpe-mobile.user.js`](dist/itpe-mobile.user.js)를 열어 설치
-- 안드로이드 Firefox: Tampermonkey 부가기능 설치 후 같은 방법
-- 아이폰 사파리: App Store의 **Userscripts** 앱 설치 후 같은 파일 추가
-
-유저스크립트는 화면 폭이 좁을 때(휴대폰) 자동으로 켜지고, PC에서는 오른쪽 아래 **모바일 화면 보기** 버튼으로 켤 수 있습니다.
+[Tampermonkey](https://www.tampermonkey.net/)를 설치하고 [`itpe-mobile.user.js`](https://github.com/heydoy/itpe-mobile/raw/main/dist/itpe-mobile.user.js)를 열어 설치합니다. PC에서는 오른쪽 아래 **모바일 화면 보기** 버튼으로 켤 수 있습니다.
 
 ## 파일 구성
 
